@@ -16,6 +16,11 @@ describe('Locale: fr', function() {
     });
 
     describe('Number', function() {
+        it('should parse localized exponential notation', function() {
+            expect(numeral('1,25e+1').value()).to.equal(12.5);
+            expect(numeral('-1,25e-1').value()).to.equal(-0.125);
+        });
+
         it('should format a number', function() {
             var tests = [
                 [10000,'0,0.0000','10 000,0000'],

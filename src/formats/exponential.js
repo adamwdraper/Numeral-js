@@ -29,7 +29,7 @@
         },
         unformat: function(string) {
             var parts = numeral._.includes(string, 'e+') ? string.split('e+') : string.split('e-'),
-                value = Number(parts[0]),
+                value = Number(parts[0].replace(numeral.localeData().delimiters.decimal, '.')),
                 power = Number(parts[1]);
 
             power = numeral._.includes(string, 'e-') ? power *= -1 : power;
